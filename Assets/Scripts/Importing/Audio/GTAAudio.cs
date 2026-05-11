@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -103,8 +103,8 @@ namespace GTAAudioSharp
                                 GTAAudioStreamsFile[] streams_audio_files = null;
                                 List<GTAAudioBankData>[] sfx_bank_data;
                                 List<GTAAudioBankData>[] streams_bank_data;
-                                Dictionary<string, uint> sfx_files_lookup = new Dictionary<string, uint>();
-                                Dictionary<string, uint> streams_files_lookup = new Dictionary<string, uint>();
+                                Dictionary<string, uint> sfx_files_lookup = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
+                                Dictionary<string, uint> streams_files_lookup = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
                                 byte[] volume = null;
                                 using (FileStream stream = File.Open(pak_files_dat_path, FileMode.Open, FileAccess.Read, FileShare.Read))
                                 {
@@ -124,7 +124,6 @@ namespace GTAAudioSharp
                                                 {
                                                     string sfx_file = Encoding.UTF8.GetString(data, 0, len);
                                                     sfx_files[i] = sfx_file;
-                                                    sfx_file = sfx_file.ToLower();
                                                     if (!(sfx_files_lookup.ContainsKey(sfx_file)))
                                                     {
                                                         sfx_files_lookup.Add(sfx_file, (uint)i);
@@ -162,7 +161,6 @@ namespace GTAAudioSharp
                                                 {
                                                     string streams_file = Encoding.UTF8.GetString(data, 0, len);
                                                     streams_files[i] = streams_file;
-                                                    streams_file = streams_file.ToLower();
                                                     if (!(streams_files_lookup.ContainsKey(streams_file)))
                                                     {
                                                         streams_files_lookup.Add(streams_file, (uint)i);

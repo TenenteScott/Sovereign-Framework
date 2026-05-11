@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Importing.Items.Placements;
+using SanAndreasUnity.Importing.Items.Placements;
 using UGameCore.Utilities;
 using System;
 using System.Collections.Generic;
@@ -124,7 +124,7 @@ namespace SanAndreasUnity.Importing.Items
 
         static ItemFile()
         {
-            _sCtors = new Dictionary<string, ItemCtor>();
+            _sCtors = new Dictionary<string, ItemCtor>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var type in Assembly.GetExecutingAssembly().GetTypes())
             {
@@ -149,7 +149,7 @@ namespace SanAndreasUnity.Importing.Items
         }
 
         private readonly Dictionary<string, List<TType>> _sections
-            = new Dictionary<string, List<TType>>();
+            = new Dictionary<string, List<TType>>(StringComparer.OrdinalIgnoreCase);
 
         public ItemFile(string path)
         {
@@ -196,8 +196,6 @@ namespace SanAndreasUnity.Importing.Items
 
                 if (curSection == null)
                 {
-                    line = line.ToLower();
-
                     if (_sections.ContainsKey(line))
                     {
                         curSection = _sections[line];
@@ -216,7 +214,7 @@ namespace SanAndreasUnity.Importing.Items
                     continue;
                 }
 
-                if (line.Equals("end"))
+                if (line.Equals("end", StringComparison.OrdinalIgnoreCase))
                 {
                     curSection = null;
                     curCtor = null;
@@ -266,8 +264,6 @@ namespace SanAndreasUnity.Importing.Items
         public IEnumerable<TItem> GetSection<TItem>(string name)
             where TItem : TType
         {
-            name = name.ToLower();
-
             return !_sections.ContainsKey(name)
                 ? Enumerable.Empty<TItem>()
                 : _sections[name].Cast<TItem>();

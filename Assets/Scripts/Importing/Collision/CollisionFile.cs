@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Importing.Archive;
+using SanAndreasUnity.Importing.Archive;
 using UGameCore.Utilities;
 using System;
 using System.Collections.Generic;
@@ -49,11 +49,11 @@ namespace SanAndreasUnity.Importing.Collision
         }
 
 
-        private static readonly Dictionary<String, CollisionFileInfo> _sModelNameDict
-            = new Dictionary<string, CollisionFileInfo>(StringComparer.InvariantCultureIgnoreCase);
+        private static readonly Dictionary<string, CollisionFileInfo> _sModelNameDict
+            = new Dictionary<string, CollisionFileInfo>(StringComparer.OrdinalIgnoreCase);
 
 		private static readonly AsyncLoader<String, CollisionFile> s_asyncLoader = 
-			new AsyncLoader<String, CollisionFile> (StringComparer.InvariantCultureIgnoreCase);
+			new AsyncLoader<String, CollisionFile> (StringComparer.OrdinalIgnoreCase);
 
 
 		// load collision file infos

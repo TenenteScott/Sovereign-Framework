@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Importing.Archive;
+using SanAndreasUnity.Importing.Archive;
 using SanAndreasUnity.Importing.RenderWareStream;
 using System;
 using System.Collections.Generic;
@@ -9,19 +9,31 @@ namespace SanAndreasUnity.Importing.Conversion
 {
     public static class TextureDictionaryExtensions
     {
+        private static readonly HashSet<string> _sNotFoundTextures = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         public static LoadedTexture GetDiffuse(this TextureDictionary[] txds, string name)
         {
+            if (string.IsNullOrEmpty(name)) return null;
+
             foreach (var txd in txds)
             {
                 var tex = txd.GetDiffuse(name, TextureLoadParams.Default);
                 if (tex != null) return tex;
             }
 
-            return null;
+            if (!_sNotFoundTextures.Contains(name))
+            {
+                _sNotFoundTextures.Add(name);
+                Debug.LogWarningFormat("Unable to find texture {0}", name);
+            }
+
+            return new LoadedTexture(TextureDictionary.MissingTexture, false);
         }
 
         public static LoadedTexture GetAlpha(this TextureDictionary[] txds, string name)
         {
+            if (string.IsNullOrEmpty(name)) return null;
+
             foreach (var txd in txds)
             {
                 var tex = txd.GetAlpha(name, TextureLoadParams.Default);
@@ -235,26 +247,30 @@ namespace SanAndreasUnity.Importing.Conversion
         }
 
 
-        private static readonly Dictionary<string, string> _sParents = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
+        private static readonly Dictionary<string, string> _sParents = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         
 		private static readonly UGameCore.Utilities.AsyncLoader<string, TextureDictionary> s_asyncLoader = 
-			new UGameCore.Utilities.AsyncLoader<string, TextureDictionary> (StringComparer.InvariantCultureIgnoreCase);
+			new UGameCore.Utilities.AsyncLoader<string, TextureDictionary> (StringComparer.OrdinalIgnoreCase);
 
         public static bool DontLoadTextures { get; set; } = false;
 
-        private static Texture2D s_dummyTexture;
-        private static Texture2D DummyTexture {
+        private static Texture2D s_missingTexture;
+        public static Texture2D MissingTexture {
             get {
-                if (null == s_dummyTexture)
-                    s_dummyTexture = UGameCore.Utilities.F.CreateTexture(32, 32, Color.gray);
-                return s_dummyTexture;
+                if (null == s_missingTexture)
+                {
+                    s_missingTexture = new Texture2D(2, 2);
+                    s_missingTexture.SetPixels(new Color[] { Color.magenta, Color.black, Color.black, Color.magenta });
+                    s_missingTexture.Apply();
+                    s_missingTexture.name = "MissingTexture";
+                }
+                return s_missingTexture;
             }
         }
 
 
         public static TextureDictionary Load(string name)
         {
-            name = name.ToLower();
 
 			if (s_asyncLoader.TryGetLoadedObject(name, out var alreadyLoadedTxd))
 				return alreadyLoadedTxd;
@@ -271,7 +287,6 @@ namespace SanAndreasUnity.Importing.Conversion
 
 		public static void LoadAsync(string name, float loadPriority, System.Action<TextureDictionary> onFinish)
 		{
-			name = name.ToLower();
 
 			if (!s_asyncLoader.TryLoadObject (name, onFinish))
 				return;
@@ -302,8 +317,6 @@ namespace SanAndreasUnity.Importing.Conversion
 
         public static void AddParent(string dictName, string parentName)
         {
-            dictName = dictName.ToLower();
-            parentName = parentName.ToLower();
 
             if (_sParents.ContainsKey(dictName)) return;
 
@@ -365,8 +378,8 @@ namespace SanAndreasUnity.Importing.Conversion
 
         private TextureDictionary(RenderWareStream.TextureDictionary txd)
         {
-            _diffuse = new Dictionary<string, Texture>(StringComparer.InvariantCultureIgnoreCase);
-            _alpha = new Dictionary<string, Texture>(StringComparer.InvariantCultureIgnoreCase);
+            _diffuse = new Dictionary<string, Texture>(StringComparer.OrdinalIgnoreCase);
+            _alpha = new Dictionary<string, Texture>(StringComparer.OrdinalIgnoreCase);
 
             if (null == txd)
                 return;
@@ -412,7 +425,7 @@ namespace SanAndreasUnity.Importing.Conversion
         public LoadedTexture GetDiffuse(string name, TextureLoadParams textureLoadParams)
         {
             if (DontLoadTextures)
-                return new LoadedTexture(DummyTexture, false);
+                return new LoadedTexture(MissingTexture, false);
 
             if (!_diffuse.ContainsKey(name))
             {
@@ -425,7 +438,7 @@ namespace SanAndreasUnity.Importing.Conversion
         public LoadedTexture GetAlpha(string name, TextureLoadParams textureLoadParams)
         {
             if (DontLoadTextures)
-                return new LoadedTexture(DummyTexture, false);
+                return new LoadedTexture(MissingTexture, false);
 
             if (!_alpha.ContainsKey(name))
             {

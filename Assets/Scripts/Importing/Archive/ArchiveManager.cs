@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Importing.RenderWareStream;
+using SanAndreasUnity.Importing.RenderWareStream;
 using UGameCore.Utilities;
 using System;
 using System.Collections.Generic;
@@ -54,6 +54,7 @@ namespace SanAndreasUnity.Importing.Archive
         }
 
         private static readonly List<IArchive> _sLoadedArchives = new List<IArchive>();
+        private static readonly HashSet<string> _sInvalidSections = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static int GetNumArchives()
@@ -169,7 +170,12 @@ namespace SanAndreasUnity.Importing.Archive
                 var section = Section<SectionData>.ReadData(stream) as TSection;
                 if (section == null)
                 {
-                    throw new ArgumentException(string.Format("File \"{0}\" is not a {1}!", name, typeof(TSection).Name), "name");
+                    if (!_sInvalidSections.Contains(name))
+                    {
+                        _sInvalidSections.Add(name);
+                        Debug.LogWarningFormat("File \"{0}\" is not a valid {1}!", name, typeof(TSection).Name);
+                    }
+                    return null;
                 }
 
                 return section;

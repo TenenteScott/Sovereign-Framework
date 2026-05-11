@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace SanAndreasUnity.Behaviours.World
@@ -48,7 +48,7 @@ namespace SanAndreasUnity.Behaviours.World
             // apply settings
 
             // we need to find Cell with FindObjectOfType(), because it's Awake() method may have not been called yet
-            Cell cell = Object.FindObjectOfType<Cell>();
+            Cell cell = Object.FindAnyObjectByType<Cell>();
             this.ApplyMaxDrawDistance(cell);
 
         }

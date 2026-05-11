@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -139,7 +139,7 @@ namespace GTAAudioSharp
             GTAAudioStream ret = null;
             if (sfxName != null)
             {
-                string key = sfxName.Trim().ToLower();
+                string key = sfxName.Trim();
                 if (sfxFilesLookup.ContainsKey(key))
                 {
                     ret = OpenSFXAudioStreamByID(sfxFilesLookup[key], bankIndex, audioClipIndex);
@@ -194,7 +194,7 @@ namespace GTAAudioSharp
             Stream ret = null;
             if (streamsName != null)
             {
-                string key = streamsName.Trim().ToLower();
+                string key = streamsName.Trim();
                 if (streamsFilesLookup.ContainsKey(key))
                 {
                     ret = OpenStreamsAudioStreamByID(streamsFilesLookup[key], bankIndex);
@@ -236,7 +236,7 @@ namespace GTAAudioSharp
             GTAAudioBeatData[] ret = null;
             if (streamsName != null)
             {
-                string key = streamsName.Trim().ToLower();
+                string key = streamsName.Trim();
                 if (streamsFilesLookup.ContainsKey(key))
                 {
                     ret = GetBeatsDataByStreamsIndex(streamsFilesLookup[streamsName]);
@@ -287,7 +287,7 @@ namespace GTAAudioSharp
         public int GetSFXFileIndexByName(string sfxName)
         {
             int ret = -1;
-            string key = sfxName.Trim().ToLower();
+            string key = sfxName.Trim();
             if (sfxFilesLookup.ContainsKey(key))
             {
                 ret = (int)(sfxFilesLookup[key]);
@@ -303,7 +303,7 @@ namespace GTAAudioSharp
         public int GetStreamsFileIndexByName(string streamsName)
         {
             int ret = -1;
-            string key = streamsName.Trim().ToLower();
+            string key = streamsName.Trim();
             if (streamsFilesLookup.ContainsKey(key))
             {
                 ret = (int)(streamsFilesLookup[key]);

@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Behaviours.World;
+using SanAndreasUnity.Behaviours.World;
 using SanAndreasUnity.Importing.Vehicles;
 using UGameCore.Utilities;
 using System.Collections;
@@ -164,7 +164,7 @@ namespace SanAndreasUnity.Behaviours.Vehicles
                 if (this.Definition != null)
                     return $"(modelId={this.Definition.Id}, name={this.Definition.GameName})";
                 else
-                    return $"(gameObjectName={this.gameObject.name}, instanceId={this.GetInstanceID()})";
+                    return $"(gameObjectName={this.gameObject.name}, instanceId={this.gameObject.GetEntityId()})";
             }
         }
 

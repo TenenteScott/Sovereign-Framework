@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using SanAndreasUnity.Behaviours;
@@ -54,7 +54,7 @@ namespace SanAndreasUnity.UI {
 		}
 
 		public	static	PauseMenuWindow[]	GetAllWindows() {
-			return FindObjectsOfType<PauseMenuWindow> ();
+			return FindObjectsByType<PauseMenuWindow>(FindObjectsInactive.Exclude);
 		}
 
 		void Update () {

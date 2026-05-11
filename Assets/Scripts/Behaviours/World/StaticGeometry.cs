@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Importing.Items;
+using SanAndreasUnity.Importing.Items;
 using SanAndreasUnity.Importing.Items.Definitions;
 using SanAndreasUnity.Importing.Items.Placements;
 using System;
@@ -488,6 +488,8 @@ namespace SanAndreasUnity.Behaviours.World
         private static float GetTrafficLightCycleDuration()
         {
 	        var cell = Cell.Instance;
+	        if (null == cell)
+		        return 0f;
 	        return cell.redTrafficLightDuration + cell.yellowTrafficLightDuration + cell.greenTrafficLightDuration;
         }
 
@@ -517,7 +519,7 @@ namespace SanAndreasUnity.Behaviours.World
 
         private void UpdateTrafficLights()
         {
-	        if (!m_hasTrafficLights)
+	        if (!m_hasTrafficLights || null == Cell.Instance)
 		        return;
 
 	        // update active traffic light
@@ -535,7 +537,7 @@ namespace SanAndreasUnity.Behaviours.World
 
         private void UpdateLightsBasedOnDayTime()
         {
-	        if (null == m_lightSources)
+	        if (null == m_lightSources || null == DayTimeManager.Singleton)
 		        return;
 
 	        bool isDay = DayTimeManager.Singleton.CurrentTimeHours > 6 && DayTimeManager.Singleton.CurrentTimeHours < 18;

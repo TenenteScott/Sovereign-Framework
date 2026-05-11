@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -21,7 +21,7 @@ namespace SanAndreasUnity.Importing.Archive
         }
 
         private static readonly HashSet<string> _sValidExtensions
-            = new HashSet<string> {
+            = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
                 ".txd",
                 ".gxt",
                 ".col",
@@ -51,16 +51,14 @@ namespace SanAndreasUnity.Importing.Archive
         {
             Debug.Log("Loading loose archive: " + dirPath);
 
-            _fileDict = new Dictionary<string, LooseArchiveEntry>(StringComparer.InvariantCultureIgnoreCase);
-            _extDict = new Dictionary<string, List<string>>(StringComparer.InvariantCultureIgnoreCase);
+            _fileDict = new Dictionary<string, LooseArchiveEntry>(StringComparer.OrdinalIgnoreCase);
+            _extDict = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var file in Directory.GetFiles(dirPath, "*", SearchOption.AllDirectories))
             {
                 var ext = Path.GetExtension(file);
 
-                ext = ext.ToLower();
-
-                if (!_sValidExtensions.Contains(ext)) continue;
+                if (ext == null || !_sValidExtensions.Contains(ext)) continue;
 
                 var entry = new LooseArchiveEntry(file);
 
@@ -73,8 +71,6 @@ namespace SanAndreasUnity.Importing.Archive
                 //Debug.Log ("Adding loose archive entry: " + entry.FilePath);
 
                 _fileDict.Add(entry.Name, entry);
-
-                if (ext == null) continue;
 
                 if (!_extDict.ContainsKey(ext))
                 {

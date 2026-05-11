@@ -1,4 +1,4 @@
-﻿using UGameCore.Utilities;
+using UGameCore.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -101,7 +101,7 @@ namespace SanAndreasUnity.Importing.Animation
     public class AnimationPackage : Section
     {
         private readonly Dictionary<string, Clip> _namedClips
-            = new Dictionary<string, Clip>(StringComparer.InvariantCultureIgnoreCase);
+            = new Dictionary<string, Clip>(StringComparer.OrdinalIgnoreCase);
 
         public readonly string FileName;
         public readonly Int32 ClipCount;

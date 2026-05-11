@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UGameCore.Utilities;
@@ -88,7 +88,7 @@ namespace SanAndreasUnity.Behaviours.Vehicles
             if (light == VehicleLight.All || light == VehicleLight.Front || light == VehicleLight.Rear) throw new System.Exception("Light must be right or left, can't be general!");
             string lightName = light.ToString();
 
-            return string.Format("{0}Light", (IsFrontLight(light) ? lightName.Substring(5) : lightName.Substring(4)).ToLower());
+            return string.Format("{0}Light", (IsFrontLight(light) ? lightName.Substring(5) : lightName.Substring(4)).ToLowerInvariant());
         }
 
         internal static VehicleLight? GetVehicleLightParent(VehicleLight light)

@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Behaviours;
+using SanAndreasUnity.Behaviours;
 using SanAndreasUnity.Importing.Archive;
 using SanAndreasUnity.Importing.Collision;
 using SanAndreasUnity.Importing.Items.Definitions;
@@ -221,10 +221,7 @@ namespace SanAndreasUnity.Importing.Conversion
                     Debug.LogFormat("Something has {0} textures!", src.TextureCount);
                 }
 
-                if (diffuse == null)
-                {
-                    Debug.LogWarningFormat("Unable to find texture {0}", tex.TextureName);
-                }
+
 
                 if (!string.IsNullOrEmpty(tex.MaskName))
                 {
@@ -572,9 +569,9 @@ namespace SanAndreasUnity.Importing.Conversion
             var clump = ArchiveManager.ReadFile<Clump>(modelName + ".dff");
 			Profiler.EndSample ();
 
-            if (clump.GeometryList == null)
+            if (clump == null || clump.GeometryList == null)
             {
-                throw new Exception("Invalid mesh");
+                return null;
             }
 
 			Profiler.BeginSample ("Create GeometryParts");
@@ -607,9 +604,9 @@ namespace SanAndreasUnity.Importing.Conversion
 					return clump;
 				},
 				callbackSuccess = (Clump clump) => {
-					if (clump.GeometryList == null)
+					if (clump == null || clump.GeometryList == null)
 					{
-						throw new Exception("Invalid mesh");
+						return;
 					}
 
 					// create geometry parts in main thread

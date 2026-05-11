@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UGameCore.Utilities;
 
@@ -19,7 +19,7 @@ namespace SanAndreasUnity.Behaviours
 				m_useTouchInput = value;
 				var ci = CustomInput.Instance;
 				if (null == ci)	// this can happen when calling from Awake()
-					ci = FindObjectOfType<CustomInput>();
+					ci = FindAnyObjectByType<CustomInput>();
 				ci.IsActive = m_useTouchInput;
 			}
 		}

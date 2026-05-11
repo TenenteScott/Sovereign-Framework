@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Behaviours;
+using SanAndreasUnity.Behaviours;
 using SanAndreasUnity.Behaviours.World;
 using UGameCore.Utilities;
 using System;
@@ -241,9 +241,6 @@ namespace SanAndreasUnity.Editor
             {
                 EditorUtility.DisplayProgressBar("", "Preparing...", 0f);
 
-                // disable automatic light baking, otherwise Editor will be very slow after assets are loaded and will fill the whole memory
-                Lightmapping.giWorkflowMode = Lightmapping.GIWorkflowMode.OnDemand;
-                
                 // disable GI - it makes Editor very slow after the assets are loaded
                 Lightmapping.bakedGI = false;
                 Lightmapping.realtimeGI = false;

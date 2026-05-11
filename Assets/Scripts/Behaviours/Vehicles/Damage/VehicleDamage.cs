@@ -1,4 +1,4 @@
-﻿using UGameCore.Utilities;
+using UGameCore.Utilities;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -154,8 +154,10 @@ namespace SanAndreasUnity.Behaviours.Vehicles
             {
                 Vector3 normalizedVel = col.relativeVelocity.normalized;
                 int colsChecked = 0;
+#if RVP
                 bool soundPlayed = false;
                 bool sparkPlayed = false;
+#endif
                 hitTime = collisionTimeGap;
 
                 foreach (ContactPoint curCol in col.contacts)
@@ -255,8 +257,10 @@ namespace SanAndreasUnity.Behaviours.Vehicles
             Vector3 normalizedVel = damageForce.normalized;
             float surfaceDot; //Dot production of collision velocity and surface normal
             float massFactor = 1; //Multiplier for damage based on mass of other rigidbody
+#if RVP
             Transform curDamagePart;
             float damagePartFactor;
+#endif
             MeshFilter curDamageMesh;
             Transform curDisplacePart;
             Transform seamKeeper = null; //Transform for maintaining seams on shattered parts
@@ -389,7 +393,7 @@ namespace SanAndreasUnity.Behaviours.Vehicles
                         //if (Mathf.Abs(avg) > 0 && curDamageMesh.name.Contains("wheel"))
                         //    Debug.LogFormat("Damage Avg: {0} (Name: {1} from {2})", avg, curDamageMesh.transform.parent.name, vp.name));
 
-                        if (false)
+#if false
                             if (Mathf.Abs(avg) > .01f && curDamageMesh.transform.parent != null && curDamageMesh.transform.parent.name.Contains("wheel") && curDamageMesh.GetComponent<MeshCollider>() == null)
                             {
                                 curDamageMesh.transform.parent.GetComponent<WheelCollider>().enabled = false;
@@ -398,6 +402,7 @@ namespace SanAndreasUnity.Behaviours.Vehicles
 
                                 // WIP: Explode wheel
                             }
+#endif
                     }
                 }
 

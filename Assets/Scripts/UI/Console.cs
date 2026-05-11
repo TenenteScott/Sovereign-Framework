@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -71,7 +71,7 @@ namespace SanAndreasUnity.UI
 
 		internal static void OnEventSubscriberAwake()
 		{
-			var console = FindObjectOfType<Console>();
+			var console = FindAnyObjectByType<Console>();
 
 			if (null == console)
 			{

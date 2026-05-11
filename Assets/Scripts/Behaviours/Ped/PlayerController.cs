@@ -1,4 +1,4 @@
-﻿using SanAndreasUnity.Behaviours.Vehicles;
+using SanAndreasUnity.Behaviours.Vehicles;
 using SanAndreasUnity.Importing.Animation;
 using UGameCore.Utilities;
 using System.Collections.Generic;
@@ -229,7 +229,7 @@ namespace SanAndreasUnity.Behaviours
 
 			// find closest vehicle in entering range
 
-            var vehicles = FindObjectsOfType<Vehicle>()
+            var vehicles = FindObjectsByType<Vehicle>(FindObjectsInactive.Exclude)
                 .Where(x => Vector3.Distance(transform.position, x.FindClosestSeatTransform(transform.position).position) < EnterVehicleRadius)
                 .OrderBy(x => Vector3.Distance(transform.position, x.FindClosestSeatTransform(transform.position).position)).ToArray();
 

@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEditor;
+#pragma warning disable 0618
 using UnityEngine;
 using UnityEngine.AI;
 using SanAndreasUnity.Behaviours.World;
@@ -241,3 +242,4 @@ namespace SanAndreasUnity.Editor
         }
     }
 }
+#pragma warning restore 0618

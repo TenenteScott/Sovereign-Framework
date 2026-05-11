@@ -1,4 +1,5 @@
-﻿using SanAndreasUnity.Importing.Archive;
+using System;
+using SanAndreasUnity.Importing.Archive;
 using SanAndreasUnity.Importing.Items.Placements;
 using System.Collections.Generic;
 using System.IO;
@@ -45,15 +46,13 @@ namespace SanAndreasUnity.Importing.Items
                     args = args.Replace(".IPL", ".ipl");
                     args = args.Replace('\\', Path.DirectorySeparatorChar);
 
-                    switch (type.ToLower())
+                    if (string.Equals(type, "ide", StringComparison.OrdinalIgnoreCase))
                     {
-                        case "ide":
-                            ReadIde(args);
-                            break;
-
-                        case "ipl":
-                            ReadIpl(args);
-                            break;
+                        ReadIde(args);
+                    }
+                    else if (string.Equals(type, "ipl", StringComparison.OrdinalIgnoreCase))
+                    {
+                        ReadIpl(args);
                     }
                 }
             }
@@ -96,7 +95,7 @@ namespace SanAndreasUnity.Importing.Items
 
             var cars = new List<ParkedVehicle>(file.GetSection<ParkedVehicle>("cars"));
 
-            string streamFormat = Path.GetFileNameWithoutExtension(path).ToLower() + "_stream{0}.ipl";
+            string streamFormat = Path.GetFileNameWithoutExtension(path) + "_stream{0}.ipl";
             int missed = 0;
             for (int i = 0; ; ++i)
             {

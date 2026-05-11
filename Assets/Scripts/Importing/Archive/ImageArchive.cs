@@ -1,4 +1,4 @@
-﻿using UGameCore.Utilities;
+using UGameCore.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -54,10 +54,10 @@ namespace SanAndreasUnity.Importing.Archive
             EntryCount = reader.ReadUInt32();
 
             _entries = new List<ImageArchiveEntry>();
-            _fileDict = new Dictionary<string, ImageArchiveEntry>(StringComparer.InvariantCultureIgnoreCase);
-            _extDict = new Dictionary<string, List<string>>(StringComparer.InvariantCultureIgnoreCase);
+            _fileDict = new Dictionary<string, ImageArchiveEntry>(StringComparer.OrdinalIgnoreCase);
+            _extDict = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
 
-            if (Version != "VER2")
+            if (!Version.Equals("VER2", StringComparison.OrdinalIgnoreCase))
             {
                 UnityEngine.Debug.LogWarning($"Archive {archiveName} has unsupported version {Version}, entry count {EntryCount}, size {archiveSize}");
                 return;

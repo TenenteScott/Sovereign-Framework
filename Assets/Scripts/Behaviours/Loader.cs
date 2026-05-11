@@ -1,4 +1,5 @@
-﻿using System.IO;
+using System;
+using System.IO;
 using SanAndreasUnity.Importing.Animation;
 using SanAndreasUnity.Importing.Archive;
 using SanAndreasUnity.Importing.Collision;
@@ -372,8 +373,8 @@ namespace SanAndreasUnity.Behaviours
 		{
 			var txd = TextureDictionary.Load ("LOADSCS");
 
-			int index1 = Random.Range (1, 15);
-			int index2 = Random.Range (1, 15);
+			int index1 = UnityEngine.Random.Range (1, 15);
+			int index2 = UnityEngine.Random.Range (1, 15);
 
 			SplashTex1 = txd.GetDiffuse ("loadsc" + index1).Texture;
 			SplashTex2 = txd.GetDiffuse ("loadsc" + index2).Texture;
@@ -421,20 +422,18 @@ namespace SanAndreasUnity.Behaviours
 			foreach (var p in Config.GetPaths("item_paths"))
 			{
 				string path = ArchiveManager.PathToCaseSensitivePath(p);
-				var ext = Path.GetExtension(path).ToLower();
-				switch (ext)
+				var ext = Path.GetExtension(path);
+				if (string.Equals(ext, ".dat", StringComparison.OrdinalIgnoreCase))
 				{
-				case ".dat":
 					Item.ReadLoadList(path);
-					break;
-
-				case ".ide":
+				}
+				else if (string.Equals(ext, ".ide", StringComparison.OrdinalIgnoreCase))
+				{
 					Item.ReadIde(path);
-					break;
-
-				case ".ipl":
+				}
+				else if (string.Equals(ext, ".ipl", StringComparison.OrdinalIgnoreCase))
+				{
 					Item.ReadIpl(path);
-					break;
 				}
 			}
 

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using SanAndreasUnity.Importing.Items;
@@ -167,7 +167,7 @@ namespace SanAndreasUnity.UI {
 
 					if (!string.IsNullOrWhiteSpace(nameFilter))
 					{
-						if (v.GameName.IndexOf(nameFilter, System.StringComparison.InvariantCultureIgnoreCase) < 0)
+						if (v.GameName.IndexOf(nameFilter, System.StringComparison.OrdinalIgnoreCase) < 0)
 							continue;
 					}
 
